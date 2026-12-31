@@ -1,0 +1,5 @@
+name: mc_memgpt
+version: 1.0.0
+description: "MemoryCraft E1: openclaw-memory-engine (MemGPT-style) on Hermes, running memory-engine's own tool code through a Node bridge over the same archival files."
+pip_dependencies: []
+requires_env: []

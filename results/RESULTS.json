@@ -1,0 +1,9 @@
+{
+ "archive": "memorycraft-results-2026-12.zip",
+ "bytes": 49609873,
+ "sha256": "c6abbf0998cbcb21efdf9ce02a2e0c5878837287e3d6e7a7b7aba362a8db4b67",
+ "files": 362,
+ "question_set": "v1",
+ "text_rule": "site",
+ "url": "https://huggingface.co/datasets/daven3/memorycraft-bench/resolve/50a342ba8b0b2e25b03498bb2a8bd03fc4b3f0b1/results/memorycraft-results-2026-12.zip"
+}

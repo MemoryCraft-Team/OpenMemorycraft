@@ -1,0 +1,12 @@
+{
+  "name": "mc-matched-recall",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "index.js",
+  "openclaw": {
+    "extensions": [
+      "./index.js"
+    ]
+  },
+  "description": "One neutral memory tool for every memory system (MemoryCraft ablation E16)."
+}

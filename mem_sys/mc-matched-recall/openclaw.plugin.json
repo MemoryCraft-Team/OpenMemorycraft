@@ -1,0 +1,12 @@
+{
+  "id": "mc-matched-recall",
+  "name": "MemoryCraft matched recall",
+  "description": "One neutral memory tool for every memory system (ablation E16): search_memory forwards the agent's query to the harness, which runs that system's single-turn recall.",
+  "version": "0.1.0",
+  "configSchema": {},
+  "contracts": {
+    "tools": [
+      "search_memory"
+    ]
+  }
+}

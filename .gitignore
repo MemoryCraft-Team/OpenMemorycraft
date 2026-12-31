@@ -1,0 +1,25 @@
+__pycache__/
+*.pyc
+.DS_Store
+logs/
+*.log
+chroma_store*/
+.env
+
+# Result data is not kept in the repository: `python eval/fetch_results.py` downloads it into results/
+results/*
+!results/README.md
+!results/RESULTS.json
+# what the analysis scripts write next to themselves
+eval/analysis_rev/*.out
+eval/analysis_rev/*.json
+eval/cost_rev/*.json
+eval/cost_rev/*.tex
+eval/cost_rev/fig_*
+eval/cost_rev/*.out
+eval/cost_rev/paper_tables/
+eval/cost_rev/usage_*/
+eval/analysis_rev/fig_*
+eval/analysis_rev/paper_tables/
+eval/analysis_rev/supp_tables/
+eval/analysis_rev/retrieval_evidence/

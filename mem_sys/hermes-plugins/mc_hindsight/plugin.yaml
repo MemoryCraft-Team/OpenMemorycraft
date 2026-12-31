@@ -1,0 +1,8 @@
+name: mc_hindsight
+version: 1.0.0
+description: "MemoryCraft E1: Hermes's native Hindsight provider; hindsight_recall also takes max_tokens (default 1024, max 4096), as OpenClaw's agent_knowledge_recall does."
+pip_dependencies:
+  - "hindsight-client>=0.6.1"
+requires_env: []
+hooks:
+  - on_session_end

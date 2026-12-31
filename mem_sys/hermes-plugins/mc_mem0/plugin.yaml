@@ -1,0 +1,5 @@
+name: mc_mem0
+version: 1.0.0
+description: "MemoryCraft E1: Hermes's native Mem0 provider with auto-recall (prefetch) and auto-capture (sync_turn) switched off; tools and backend unchanged."
+pip_dependencies: []
+requires_env: []

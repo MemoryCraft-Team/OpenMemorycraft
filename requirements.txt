@@ -1,0 +1,31 @@
+# MemoryCraft — Python dependencies
+#
+# IMPORTANT: the eval HARNESS itself (eval/harness.py, eval/e1_trace.py,
+# eval/frameworks.py) is PURE STDLIB — it needs NONE of these. The model APIs and
+# the judge are called over urllib. Install the groups below only for the pieces
+# you actually run.
+#
+# Non-Python components are NOT pip-installable (see REPRODUCE.md / PIPELINE.md):
+#   - OpenClaw agent runtime .............. curl -fsSL https://openclaw.ai/install.sh | bash  (or npm)
+#   - supermemory / MemOS servers ......... Docker (Postgres/pgvector, Neo4j, Qdrant)
+#   - hindsight-embed daemon .............. uv
+#   - local embeddings (supermemory/memos)  Ollama (nomic-embed-text)
+#
+#   pip install -r requirements.txt              # everything below
+#   pip install huggingface_hub pandas pyarrow requests   # data only (minimum to get sample.jsonl)
+
+# --- Data prep + published-dataset download (daven3/MemoryCraft) ---
+huggingface_hub>=0.23
+pandas>=2.0
+pyarrow>=14.0
+requests>=2.31
+
+# --- Local mem0 REST server + MemOS contract shim (eval/memserver/) ---
+# Only needed to run the mem0/memos backends locally. sentence-transformers pulls
+# torch (~2GB) for mem0's default embedder — skip this group if the backends run
+# on a remote host.
+fastapi>=0.110
+uvicorn[standard]>=0.29
+mem0ai>=0.1.40
+chromadb>=0.5
+sentence-transformers>=2.7

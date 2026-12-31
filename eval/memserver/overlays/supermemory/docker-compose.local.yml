@@ -1,0 +1,43 @@
+# Local variant: no Tailscale, port 8787 exposed to host, embeddings via local
+# Ollama (OpenAI-compatible) so nothing leaves the machine.
+#   cd supermemory-selfhosted
+#   docker compose -f docker-compose.local.yml up -d --build
+services:
+  supermemory-api:
+    build: .
+    ports:
+      - "8787:8787"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      - DATABASE_URL=postgresql://supermemory:supermemory@db:5432/supermemory
+      - SUPERMEMORY_API_KEY=${SUPERMEMORY_API_KEY:-local-dev-token}
+      - PORT=8787
+      # --- embeddings via local Ollama (nomic-embed-text = 768 dims) ---
+      - EMBEDDING_BASE_URL=http://host.docker.internal:11500/v1
+      - EMBEDDING_API_KEY=ollama
+      - EMBEDDING_MODEL=nomic-embed-text
+      - EMBEDDING_DIMENSIONS=768
+      - EMBEDDING_SEND_DIMENSIONS=false
+    restart: unless-stopped
+
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      - POSTGRES_DB=supermemory
+      - POSTGRES_USER=supermemory
+      - POSTGRES_PASSWORD=supermemory
+    volumes:
+      - pgdata_local:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U supermemory"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  pgdata_local:

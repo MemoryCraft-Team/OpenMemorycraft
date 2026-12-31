@@ -1,0 +1,117 @@
+{
+	"id": "memory-supermemory",
+	"kind": "memory",
+	"contracts": {
+		"tools": [
+			"supermemory-search",
+			"supermemory-save",
+			"supermemory-forget",
+			"supermemory-profile"
+		]
+	},
+	"toolMetadata": {
+		"supermemory-save": { "optional": true },
+		"supermemory-forget": { "optional": true },
+		"supermemory-profile": { "optional": true }
+	},
+	"uiHints": {
+		"apiKey": {
+			"label": "Supermemory API Key",
+			"sensitive": true,
+			"placeholder": "sm_...",
+			"help": "Your API key from app.supermemory.ai (or use ${SUPERMEMORY_OPENCLAW_API_KEY})"
+		},
+		"containerTag": {
+			"label": "Container Tag",
+			"placeholder": "openclaw_myhostname",
+			"help": "Memory namespace. Default: openclaw_{hostname}. All channels share this.",
+			"advanced": true
+		},
+		"autoRecall": {
+			"label": "Auto-Recall",
+			"help": "Inject relevant memories + user profile before every AI turn"
+		},
+		"autoCapture": {
+			"label": "Auto-Capture",
+			"help": "Automatically store important information from conversations"
+		},
+		"maxRecallResults": {
+			"label": "Max Recall Results",
+			"placeholder": "10",
+			"help": "Maximum memories injected into context per turn",
+			"advanced": true
+		},
+		"profileFrequency": {
+			"label": "Profile Injection Frequency",
+			"placeholder": "50",
+			"help": "Inject full profile (static + dynamic) every N turns. Search results are injected every turn.",
+			"advanced": true
+		},
+		"captureMode": {
+			"label": "Capture Mode",
+			"help": "'all' (default) = filter out short texts and injected context, 'everything' = capture all messages",
+			"advanced": true
+		},
+		"entityContext": {
+			"label": "Entity Context",
+			"placeholder": "Custom instructions for memory extraction...",
+			"help": "Instructions that guide what memories are extracted from conversations. Leave blank to use the built-in default.",
+			"advanced": true
+		},
+		"debug": {
+			"label": "Debug Logging",
+			"help": "Enable verbose debug logs for API calls and responses",
+			"advanced": true
+		},
+		"showMemoryUsage": {
+			"label": "Show Memory Usage",
+			"help": "Show how many memories were loaded and used in AI responses",
+			"advanced": true
+		},
+		"enableCustomContainerTags": {
+			"label": "Enable Custom Container Tags",
+			"help": "Enable AI-driven routing to custom containers",
+			"advanced": true
+		},
+		"customContainers": {
+			"label": "Custom Containers",
+			"help": "Define custom containers with tags and descriptions for AI routing",
+			"advanced": true
+		},
+		"customContainerInstructions": {
+			"label": "Container Instructions",
+			"help": "Instructions for AI on how to route memories to custom containers",
+			"advanced": true
+		}
+	},
+	"configSchema": {
+		"type": "object",
+		"additionalProperties": false,
+		"properties": {
+			"apiKey": { "type": "string" },
+			"containerTag": { "type": "string" },
+			"autoRecall": { "type": "boolean" },
+			"autoCapture": { "type": "boolean" },
+			"maxRecallResults": { "type": "number", "minimum": 1, "maximum": 20 },
+			"profileFrequency": { "type": "number", "minimum": 1, "maximum": 500 },
+			"captureMode": { "type": "string", "enum": ["everything", "all"] },
+			"entityContext": { "type": "string", "maxLength": 1500 },
+			"debug": { "type": "boolean" },
+			"showMemoryUsage": { "type": "boolean" },
+			"enableCustomContainerTags": { "type": "boolean" },
+			"customContainers": {
+				"type": "array",
+				"items": {
+					"type": "object",
+					"properties": {
+						"tag": { "type": "string" },
+						"description": { "type": "string" }
+					},
+					"required": ["tag", "description"]
+				}
+			},
+			"customContainerInstructions": { "type": "string" }
+		},
+		"required": []
+	}
+}

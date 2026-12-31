@@ -1,0 +1,12 @@
+{
+  "id": "mc-e1-probe",
+  "name": "AMU E1 Probe",
+  "description": "Minimal required registerTool memory tool to confirm the E1 agent-loop exposes and calls a memory tool (no backend server needed).",
+  "version": "0.0.1",
+  "configSchema": {},
+  "contracts": {
+    "tools": [
+      "memory_recall"
+    ]
+  }
+}

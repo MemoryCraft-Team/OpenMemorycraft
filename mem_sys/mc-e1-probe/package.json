@@ -1,0 +1,12 @@
+{
+  "name": "mc-e1-probe",
+  "version": "0.0.1",
+  "type": "module",
+  "main": "index.js",
+  "openclaw": {
+    "extensions": [
+      "./index.js"
+    ]
+  },
+  "description": "Minimal plain-registerTool memory tool to confirm the E1 agent-loop."
+}

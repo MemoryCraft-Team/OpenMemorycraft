@@ -1,0 +1,5 @@
+name: mc_memos
+version: 1.0.0
+description: "MemoryCraft E1: MemOS on Hermes, a port of the OpenClaw memos_search wrapper (same request, same output)."
+pip_dependencies: []
+requires_env: []
