@@ -10,6 +10,7 @@
 <p align="center">
   <a href="https://memorycraft-team.github.io/Memorycraft-Page/">🌐 Website</a> &nbsp;·&nbsp;
   <a href="https://huggingface.co/datasets/daven3/memorycraft-bench">🤗 Dataset</a> &nbsp;·&nbsp;
+  <a href="https://doi.org/10.5281/zenodo.25855279">🗄️ Archive (DOI)</a> &nbsp;·&nbsp;
   <a href="supplement/supplement.pdf">📄 Supplement</a> &nbsp;·&nbsp;
   <a href="REPRODUCE.md">🔁 Reproduce</a> &nbsp;·&nbsp;
   <a href="results/README.md">📊 Results</a>
@@ -131,7 +132,7 @@ tables are in the paper, and every one of them can be recomputed with the comman
 | Path | Contents |
 |---|---|
 | `eval/analysis_rev/`, `eval/cost_rev/` | The scripts that turn the released results into the paper's statistics, tables and cost figures. |
-| `results/` | **The result data is not kept in this repository.** `results/RESULTS.json` names the results archive (one file, 50 MB, 362 files: every per-question result behind the paper, the token usage the cost analysis reads, the per-question evidence record, the rows of an independent deployment, and the expected output of every analysis script), `eval/fetch_results.py` downloads and checks it, and `results/README.md` is its guide. |
+| `results/` | **The result data is not kept in this repository.** `results/RESULTS.json` names the results archive (one file, 50 MB, 362 files: every per-question result behind the paper, the token usage the cost analysis reads, the per-question evidence record, the rows of an independent deployment, and the expected output of every analysis script), `eval/fetch_results.py` downloads and checks it (a permanent copy, with a snapshot of this repository and the supplement, is archived on Zenodo: [doi:10.5281/zenodo.25855279](https://doi.org/10.5281/zenodo.25855279)), and `results/README.md` is its guide. |
 | `eval/independent_deployment/` | The two scripts behind the supplement's section on an independent deployment on a third stack; its rows are in the archive. |
 | `eval/` | The harness (`harness.py`), framework adapters (`frameworks.py`), trace parser (`e1_trace.py`), setup and run scripts, audits. |
 | `eval/memserver/` | Local backend servers and helpers (Mem0 server pool, token proxy, Hindsight pool, MemOS setup). |
@@ -248,3 +249,6 @@ If you use the platform, the benchmark sample or the results, please cite the pa
   url    = {https://github.com/MemoryCraft-Team/OpenMemorycraft}
 }
 ```
+
+The results archive, a snapshot of this repository and the supplement are archived on Zenodo:
+[doi:10.5281/zenodo.25855279](https://doi.org/10.5281/zenodo.25855279).
